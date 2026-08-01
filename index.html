@@ -1,195 +1,341 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Top Steam Game Analysis</title>
-    <link rel="stylesheet" href="./css/styles.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.0.3/styles/default.min.css"
+
+    <title>Top Steam Game Analysis — Ethan Gapay</title>
+    <meta
+      name="description"
+      content="ETL and exploratory analysis on the top 100 Steam titles since 2009 — extraction from the Steam Spy API through Python, SQL Server, and Power BI."
     />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.0.3/highlight.min.js"></script>
-    <script>
-      hljs.initHighlightingOnLoad();
-    </script>
+    <meta name="author" content="Ethan Gapay" />
+    <meta name="theme-color" content="#08090a" />
+    <link
+      rel="canonical"
+      href="https://egapay.github.io/steam-game-analysis/"
+    />
+
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:url"
+      content="https://egapay.github.io/steam-game-analysis/"
+    />
+    <meta property="og:title" content="Top Steam Game Analysis" />
+    <meta
+      property="og:description"
+      content="ETL and exploratory analysis on the top 100 Steam titles since 2009, looking for what separates hits from the rest."
+    />
+    <meta property="og:image" content="https://egapay.github.io/egapay.jpg" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Top Steam Game Analysis" />
+    <meta
+      name="twitter:description"
+      content="ETL and exploratory analysis on the top 100 Steam titles since 2009."
+    />
+    <meta name="twitter:image" content="https://egapay.github.io/egapay.jpg" />
+
+    <!-- Same origin as the portfolio, so these root paths resolve as-is -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://egapay.github.io/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="https://egapay.github.io/favicon.svg"
+    />
+    <link rel="shortcut icon" href="https://egapay.github.io/favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="https://egapay.github.io/apple-touch-icon.png"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/portfolio.css" />
   </head>
-  <body>
-    <header>
-      <div class="header-left">Ethan Gapay</div>
-      <div class="header-right">
-        <a href="https://egapay.github.io/" id="personal-link"
-          >Back to Portfolio</a
+
+  <body class="grid-field">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="site-header__brand label-mono" href="https://egapay.github.io/"
+          >Ethan Gapay</a
+        >
+        <a
+          class="site-header__back label-mono"
+          href="https://egapay.github.io/#projects"
+          >Portfolio</a
         >
       </div>
     </header>
-    <main>
-      <div class="main-container">
-        <h1>Top Steam Game Analysis</h1>
-        <div class="content-section">
-          <section>
-            <h2>Overview</h2>
-            <p>
-              In this project, I will be doing an analysis of the top 100 Steam
-              games since March 2009. I will be giving a detailed report of the
-              entire analysis process starting from data extraction,
-              transformation, and loading, to visualization and analysis.
-            </p>
-          </section>
-          <section>
-            <h2>Goal</h2>
-            <p>
-              My goal is to grasp a better understanding of what makes these
-              games top the Steam charts since 2009. I will explore these
-              questions:
-            </p>
-            <ul>
-              <li>
-                What is the correlation between game price and average playtime?
-              </li>
-              <li>
-                What is the correlation between number of positive reviews and
-                average playtime?
-              </li>
-              <li>
-                What is the correlation between number of positive and total
-                reviews?
-              </li>
-              <li>
-                What is the correlation between total reviews and average
-                playtime?
-              </li>
-              <li>Do paid games have more positive reviews than free games?</li>
-              <li>Are there more paid or free games in the top 100?</li>
-            </ul>
-          </section>
-          <section>
-            <h2>Tech Stack</h2>
-            <ul>
-              <li>Python (<i>Extraction and Transformation</i>)</li>
-              <li>Pandas (<i>Loading</i>)</li>
-              <li>Microsoft SQL Server (<i>Store Data</i>)</li>
-              <li>PowerBI (<i>Visualization</i>)</li>
-            </ul>
-          </section>
-          <section>
-            <h2>Dashboard</h2>
-            <iframe
-              title="game_analysis_dashboard"
-              class="report report-dashboard"
-              src="https://app.powerbi.com/view?r=eyJrIjoiOThmNjY0MTUtMzQ1Ny00Yzc3LTk4ODUtZTM5YjU2ZjEyYzEzIiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9"
-              frameborder="0"
-              allowfullscreen="true"
-            ></iframe>
-          </section>
-          <section>
-            <h2>Extraction</h2>
-            <p>
-              I did research looking for data that was both meaningful and
-              convenient to retrieve. I first searched on Kaggle looking at
-              these two datasets:
-            </p>
-            <ul>
-              <li>
-                <a
-                  target="_blank"
-                  href="https://www.kaggle.com/datasets/fronkongames/steam-games-dataset"
-                  >Dataset 1</a
-                >
-                data seemed to be a strong candidate as there were a lot of
-                different fields to do analysis off of. However, upon further
-                inspection of the data it looked to be incorrect and/or
-                outdated. I decided to look at another dataset I had more
-                confidence in.
-              </li>
-              <li>
-                <a
-                  target="_blank"
-                  href="https://www.kaggle.com/datasets/nikdavis/steam-store-games/data"
-                  >Dataset 2</a
-                >
-                also seemed promising but looking at the data, it was outdated
-                about 5 years.
-              </li>
-            </ul>
-            <p>
-              With no other publicly and readily available datasets to choose
-              from, I decided I had to create my own. I looked at various
-              websites that holds information about Steam's games. These
-              included SteamDB, Steam's Official API, and Steam Spy.
-            </p>
-            <ul>
-              <li>
-                <a href="https://steamdb.info/"><strong>SteamDB</strong></a> is
-                a third party website that collects data from Steam and allows
-                you to view more in-depth information such as price changes and
-                app ID. They also provide additional tools such as Steam charts,
-                sales, and account calculator. This seemed like the best way to
-                gather information as I planned on web scraping the info from
-                this website. Unfortunately, web scraping was prohibited from
-                the website, so I had to explore other options.
-              </li>
-              <li>
-                <a href="https://partner.steamgames.com/doc/home"
-                  ><strong>Steam's Official API</strong></a
-                >
-                was another option I considered, grabbing information directly
-                from the source. Using Steam's
-                <a href="https://api.steampowered.com/ISteamApps/GetAppList/v2/"
-                  >API</a
-                >, I grabbed a list of appIDs I would use to gather the
-                information. By making a GET request using the respective appID:
-                <a
-                  href="https://store.steampowered.com/api/appdetails?appids=550"
-                  >https://store.steampowered.com/api/appdetails?appids=550</a
-                >, I could gather a list of each games information and store it.
-                This process seemed to be the best solution, but I came across
-                an issue regarding API rate limiting. Steam only allows about
-                100,000 request a day and about 1 request every 10 seconds.
-                Gathering the data of this list of games would take over a month
-                to complete. Again, the information is there but not readily
-                available for use.
-              </li>
-              <li>
-                <a href="https://steamspy.com/api.php"
-                  ><strong>Steam Spy's API</strong></a
-                >
-                is a similar website to SteamDB where they track Steam game
-                information. This website, however, has a publicly available API
-                which has the all the correct information needed: price, average
-                playtime, reviews, etc. I ended up using this API to extract my
-                data from as it was up-to-date and accurate.
-              </li>
-            </ul>
-            <p>
-              After deciding to go with Steam Spy's API, I moved on to
-              transforming the data.
-            </p>
-          </section>
-          <section>
-            <h2>Transformation</h2>
-            <p>
-              I will be using <strong>Python</strong> with
-              <strong>Pandas</strong> to extract and transform the data.
-            </p>
 
-            <div class="code-explain">
+    <main id="main">
+      <div class="wrap wrap--doc">
+        <section class="page-hero">
+          <p class="page-hero__eyebrow label-mono">Analytics — ETL</p>
+          <h1 class="page-hero__title">Top Steam Game Analysis</h1>
+          <p class="page-hero__lede">
+            ETL and exploratory analysis on the top 100 Steam titles since 2009,
+            looking for what separates hits from the rest.
+          </p>
+          <div class="page-hero__meta">
+            <p class="metric">
+              <span class="metric__value">100</span>
+              <span class="metric__label label-mono">titles, 2009 onward</span>
+            </p>
+            <ul class="tag-list">
+              <li class="tag">Python</li>
+              <li class="tag">SQL</li>
+              <li class="tag">Pandas</li>
+              <li class="tag">Power BI</li>
+              <li class="tag">ETL</li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="doc">
+          <section class="doc-section" id="overview">
+            <h2 class="doc-section__title">
+              <span class="doc-section__index">01</span>Overview
+            </h2>
+            <div class="prose">
+              <p>
+                In this project, I will be doing an analysis of the top 100
+                Steam games since March 2009. I will be giving a detailed report
+                of the entire analysis process starting from data extraction,
+                transformation, and loading, to visualization and analysis.
+              </p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="goal">
+            <h2 class="doc-section__title">
+              <span class="doc-section__index">02</span>Goal
+            </h2>
+            <div class="prose">
+              <p>
+                My goal is to grasp a better understanding of what makes these
+                games top the Steam charts since 2009. I will explore these
+                questions:
+              </p>
+              <ul>
+                <li>
+                  <a href="#q-price-playtime"
+                    >What is the correlation between game price and average
+                    playtime?</a
+                  >
+                </li>
+                <li>
+                  <a href="#q-positive-playtime"
+                    >What is the correlation between number of positive reviews
+                    and average playtime?</a
+                  >
+                </li>
+                <li>
+                  <a href="#q-positive-total"
+                    >What is the correlation between number of positive and
+                    total reviews?</a
+                  >
+                </li>
+                <li>
+                  <a href="#q-total-playtime"
+                    >What is the correlation between total reviews and average
+                    playtime?</a
+                  >
+                </li>
+                <li>
+                  <a href="#q-paid-free-reviews"
+                    >Do paid games have more positive reviews than free
+                    games?</a
+                  >
+                </li>
+                <li>
+                  <a href="#q-paid-free-count"
+                    >Are there more paid or free games in the top 100?</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="doc-section" id="tech-stack">
+            <h2 class="doc-section__title">
+              <span class="doc-section__index">03</span>Tech Stack
+            </h2>
+            <div class="prose">
+              <ul>
+                <li><strong>Python</strong> — <em>Extraction and Transformation</em></li>
+                <li><strong>Pandas</strong> — <em>Loading</em></li>
+                <li><strong>Microsoft SQL Server</strong> — <em>Store Data</em></li>
+                <li><strong>Power BI</strong> — <em>Visualization</em></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="doc-section" id="dashboard">
+            <h2 class="doc-section__title">
+              <span class="doc-section__index">04</span>Dashboard
+            </h2>
+            <div class="prose">
+              <figure class="report report--full">
+                <div class="report__frame">
+                  <iframe
+                    title="Top Steam games dashboard"
+                    src="https://app.powerbi.com/view?r=eyJrIjoiOThmNjY0MTUtMzQ1Ny00Yzc3LTk4ODUtZTM5YjU2ZjEyYzEzIiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9"
+                    allowfullscreen
+                    loading="lazy"
+                  ></iframe>
+                </div>
+              </figure>
+            </div>
+          </section>
+
+          <section class="doc-section" id="extraction">
+            <h2 class="doc-section__title">
+              <span class="doc-section__index">05</span>Extraction
+            </h2>
+            <div class="prose">
+              <p>
+                I did research looking for data that was both meaningful and
+                convenient to retrieve. I first searched on Kaggle looking at
+                these two datasets:
+              </p>
+              <ul>
+                <li>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href="https://www.kaggle.com/datasets/fronkongames/steam-games-dataset"
+                    >Dataset 1</a
+                  >
+                  data seemed to be a strong candidate as there were a lot of
+                  different fields to do analysis off of. However, upon further
+                  inspection of the data it looked to be incorrect and/or
+                  outdated. I decided to look at another dataset I had more
+                  confidence in.
+                </li>
+                <li>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href="https://www.kaggle.com/datasets/nikdavis/steam-store-games/data"
+                    >Dataset 2</a
+                  >
+                  also seemed promising but looking at the data, it was outdated
+                  about 5 years.
+                </li>
+              </ul>
+              <p>
+                With no other publicly and readily available datasets to choose
+                from, I decided I had to create my own. I looked at various
+                websites that holds information about Steam's games. These
+                included SteamDB, Steam's Official API, and Steam Spy.
+              </p>
+              <ul>
+                <li>
+                  <a
+                    href="https://steamdb.info/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><strong>SteamDB</strong></a
+                  >
+                  is a third party website that collects data from Steam and
+                  allows you to view more in-depth information such as price
+                  changes and app ID. They also provide additional tools such as
+                  Steam charts, sales, and account calculator. This seemed like
+                  the best way to gather information as I planned on web
+                  scraping the info from this website. Unfortunately, web
+                  scraping was prohibited from the website, so I had to explore
+                  other options.
+                </li>
+                <li>
+                  <a
+                    href="https://partner.steamgames.com/doc/home"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><strong>Steam's Official API</strong></a
+                  >
+                  was another option I considered, grabbing information directly
+                  from the source. Using Steam's
+                  <a
+                    href="https://api.steampowered.com/ISteamApps/GetAppList/v2/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >API</a
+                  >, I grabbed a list of appIDs I would use to gather the
+                  information. By making a GET request using the respective
+                  appID:
+                  <a
+                    href="https://store.steampowered.com/api/appdetails?appids=550"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >https://store.steampowered.com/api/appdetails?appids=550</a
+                  >, I could gather a list of each games information and store
+                  it. This process seemed to be the best solution, but I came
+                  across an issue regarding API rate limiting. Steam only allows
+                  about 100,000 request a day and about 1 request every 10
+                  seconds. Gathering the data of this list of games would take
+                  over a month to complete. Again, the information is there but
+                  not readily available for use.
+                </li>
+                <li>
+                  <a
+                    href="https://steamspy.com/api.php"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><strong>Steam Spy's API</strong></a
+                  >
+                  is a similar website to SteamDB where they track Steam game
+                  information. This website, however, has a publicly available
+                  API which has the all the correct information needed: price,
+                  average playtime, reviews, etc. I ended up using this API to
+                  extract my data from as it was up-to-date and accurate.
+                </li>
+              </ul>
+              <p>
+                After deciding to go with Steam Spy's API, I moved on to
+                transforming the data.
+              </p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="transformation">
+            <h2 class="doc-section__title">
+              <span class="doc-section__index">06</span>Transformation
+            </h2>
+            <div class="prose">
+              <p>
+                I will be using <strong>Python</strong> with
+                <strong>Pandas</strong> to extract and transform the data.
+              </p>
+
               <p>
                 Here I only have to make a single request to the API endpoint
                 which will get all the information necessary. Only needing to
                 call once solves our rate limiting issue:
               </p>
-              <pre><code class="python"
-                  >
-apiEndpoint = "https://steamspy.com/api.php?request=top100forever"
+              <div class="code-block">
+                <span class="code-block__lang label-mono">Python</span>
+                <pre><code>apiEndpoint = "https://steamspy.com/api.php?request=top100forever"
 response = requests.get(apiEndpoint)
-data = response.json()</code>
-              </pre>
-            </div>
-            <div class="code-explain">
+data = response.json()</code></pre>
+              </div>
+
               <p>This is an example of the data being sent by the API:</p>
-              <pre><code class="json">
-"730": {
+              <div class="code-block">
+                <span class="code-block__lang label-mono">JSON</span>
+                <pre><code>"730": {
   "appid": 730,
   "name": "Counter-Strike: Global Offensive",
   "developer": "Valve",
@@ -207,16 +353,16 @@ data = response.json()</code>
   "initialprice": "0",
   "discount": "0",
   "ccu": 1595114
-},</code>
-              </pre>
-            </div>
-            <div class="code-explain">
+},</code></pre>
+              </div>
+
               <p>
                 I proceed to extract the data from this request, only processing
                 the necessary keys I want to do analysis on:
               </p>
-              <pre><code class="python">
-for appid, appInfo in data.items():
+              <div class="code-block">
+                <span class="code-block__lang label-mono">Python</span>
+                <pre><code>for appid, appInfo in data.items():
     dataList.append({
         "appid":appid,
         "name":appInfo.get("name"),
@@ -230,70 +376,98 @@ for appid, appInfo in data.items():
         "average_playtime_hours": round((appInfo.get("average_forever") / 60), 0),
         "median_playtime_hours": round((appInfo.get("median_forever") / 60), 0),
     })
-df = pd.DataFrame(dataList)</code>
-              </pre>
+df = pd.DataFrame(dataList)</code></pre>
+              </div>
             </div>
           </section>
-          <section>
-            <h2>Loading</h2>
-            <div class="code-explain">
+
+          <section class="doc-section" id="loading">
+            <h2 class="doc-section__title">
+              <span class="doc-section__index">07</span>Loading
+            </h2>
+            <div class="prose">
               <p>
                 I used Pandas to load my data into both a .csv and a Microsoft
                 SQL Server Database.
               </p>
-              <pre><code class="python">
-engine = sqlalchemy.create_engine(f'mssql+pyodbc://{username}:{password}@{server}/{database}?driver=ODBC+Driver+17+for+SQL+Server')
-          
+              <div class="code-block">
+                <span class="code-block__lang label-mono">Python</span>
+                <pre><code>engine = sqlalchemy.create_engine(f'mssql+pyodbc://{username}:{password}@{server}/{database}?driver=ODBC+Driver+17+for+SQL+Server')
+
 df.to_csv('topgames.csv', index=False)
-df.to_sql('game_data', con = engine, if_exists='replace', chunksize=1000)
-            </code>
-              </pre>
-            </div>
-            <div>
-              <p>Below is the loaded in data into topgames.csv:</p>
-              <img src="./media/csv-img.png" alt="image of excel spreadsheet" />
-            </div>
-          </section>
-          <section>
-            <h2>Visualization</h2>
-            <p>
-              I used PowerBI to create my visualization reports. I used this as
-              it has easy integration with MSSQL Server and CSV files. Loading
-              in the data to PowerBI, I imported it from the MSSQL Server.
-            </p>
-          </section>
-          <section>
-            <h2>Analysis</h2>
-            <p>
-              In this section, I will be answering the questions asked above by
-              providing data visualizations and explanations for this data.
-            </p>
-            <div class="question-section">
-              <div>
-                <iframe
-                  title="gameCorrelation"
-                  class="report report-correlation"
-                  src="https://app.powerbi.com/view?r=eyJrIjoiNzQyZDUwOWEtZGQ5My00MmQ1LTgxYWItZDJmYmFhOTNjYzM4IiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9"
-                  frameborder="0"
-                  allowfullscreen="true"
-                ></iframe>
+df.to_sql('game_data', con = engine, if_exists='replace', chunksize=1000)</code></pre>
               </div>
-              <div>
-                <h3>
+
+              <p>Below is the loaded in data into topgames.csv:</p>
+              <figure class="figure">
+                <img
+                  src="./media/csv-img.png"
+                  alt="Spreadsheet of the loaded topgames.csv, showing columns for app ID, name, review counts, price, owners, and playtime"
+                  loading="lazy"
+                />
+                <figcaption class="label-mono">
+                  topgames.csv after loading
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="doc-section" id="visualization">
+            <h2 class="doc-section__title">
+              <span class="doc-section__index">08</span>Visualization
+            </h2>
+            <div class="prose">
+              <p>
+                I used Power BI to create my visualization reports. I used this
+                as it has easy integration with MSSQL Server and CSV files.
+                Loading in the data to Power BI, I imported it from the MSSQL
+                Server.
+              </p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="analysis">
+            <h2 class="doc-section__title">
+              <span class="doc-section__index">09</span>Analysis
+            </h2>
+            <div class="prose">
+              <p>
+                In this section, I will be answering the questions asked above
+                by providing data visualizations and explanations for this data.
+              </p>
+
+              <figure class="report report--inline">
+                <div class="report__frame">
+                  <iframe
+                    title="Correlation matrix — price, reviews, and playtime"
+                    src="https://app.powerbi.com/view?r=eyJrIjoiNzQyZDUwOWEtZGQ5My00MmQ1LTgxYWItZDJmYmFhOTNjYzM4IiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9"
+                    allowfullscreen
+                    loading="lazy"
+                  ></iframe>
+                </div>
+                <figcaption class="report__caption label-mono">
+                  Correlation overview
+                </figcaption>
+              </figure>
+
+              <div class="finding" id="q-price-playtime">
+                <h3 class="finding__question">
                   What is the correlation between game price and average
                   playtime?
                 </h3>
-                <iframe
-                  title="gameData"
-                  width="600"
-                  height="373.5"
-                  src="https://app.powerbi.com/view?r=eyJrIjoiYTlmNWE3NjgtZjY3Ni00MzU2LWIzYjQtOWFmMzZjZjhkNjdlIiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9&pageName=c28ab8c09606d6558a3c"
-                  frameborder="0"
-                  allowfullscreen="true"
-                ></iframe>
+                <figure class="report report--inline">
+                  <div class="report__frame">
+                    <iframe
+                      title="Game price against average playtime"
+                      src="https://app.powerbi.com/view?r=eyJrIjoiYTlmNWE3NjgtZjY3Ni00MzU2LWIzYjQtOWFmMzZjZjhkNjdlIiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9&amp;pageName=c28ab8c09606d6558a3c"
+                      allowfullscreen
+                      loading="lazy"
+                    ></iframe>
+                  </div>
+                </figure>
                 <p>
-                  There is a very weak (0.1 > x > 0.0) correlation between these
-                  two fields. This indicates that price does not have a
+                  There is a very weak (0.1 &gt; x &gt; 0.0) correlation between
+                  these two fields. This indicates that price does not have a
                   determining factor on whether or not a game is played for a
                   long time. This primarily depends on game genre such as story
                   games or games that have competitive play. Story games have a
@@ -305,29 +479,32 @@ df.to_sql('game_data', con = engine, if_exists='replace', chunksize=1000)
                   Gate 3. Games with competitive play tend to see a greater
                   playtime due to their returning players continuing to try and
                   get a better rank. We can see two of these games, Dota 2 and
-                  Counter-Strike: Global Offensive (<i
-                    >now called Counter-Strike 2</i
+                  Counter-Strike: Global Offensive (<em
+                    >now called Counter-Strike 2</em
                   >) with two of the highest average playtimes. These games have
                   both competitive play and are free.
                 </p>
               </div>
-              <div>
-                <h3>
+
+              <div class="finding" id="q-positive-playtime">
+                <h3 class="finding__question">
                   What is the correlation between number of positive reviews and
                   average playtime?
                 </h3>
-                <iframe
-                  title="gameData"
-                  width="600"
-                  height="373.5"
-                  src="https://app.powerbi.com/view?r=eyJrIjoiYTlmNWE3NjgtZjY3Ni00MzU2LWIzYjQtOWFmMzZjZjhkNjdlIiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9&pageName=3b7ee8900d2dc106ed1c"
-                  frameborder="0"
-                  allowfullscreen="true"
-                ></iframe>
+                <figure class="report report--inline">
+                  <div class="report__frame">
+                    <iframe
+                      title="Positive reviews against average playtime"
+                      src="https://app.powerbi.com/view?r=eyJrIjoiYTlmNWE3NjgtZjY3Ni00MzU2LWIzYjQtOWFmMzZjZjhkNjdlIiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9&amp;pageName=3b7ee8900d2dc106ed1c"
+                      allowfullscreen
+                      loading="lazy"
+                    ></iframe>
+                  </div>
+                </figure>
                 <p>
-                  There is a moderate correlation (0.8 > x > 0.5) between these
-                  two fields. Those who played longer or games that have longer
-                  playtimes tend to receive more positive reviews. This
+                  There is a moderate correlation (0.8 &gt; x &gt; 0.5) between
+                  these two fields. Those who played longer or games that have
+                  longer playtimes tend to receive more positive reviews. This
                   potentially could be because players felt like they got their
                   money's worth with the purchase of the game and the time spent
                   playing. The graph above shows most of the data sitting around
@@ -338,81 +515,95 @@ df.to_sql('game_data', con = engine, if_exists='replace', chunksize=1000)
                   they are, they tend to move away from the trend.
                 </p>
               </div>
-              <div>
-                <h3>
+
+              <div class="finding" id="q-positive-total">
+                <h3 class="finding__question">
                   What is the correlation between number of positive and total
                   reviews?
                 </h3>
-                <iframe
-                  title="gameData"
-                  width="600"
-                  height="373.5"
-                  src="https://app.powerbi.com/view?r=eyJrIjoiYTlmNWE3NjgtZjY3Ni00MzU2LWIzYjQtOWFmMzZjZjhkNjdlIiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9&pageName=58162c7621065c10b10c"
-                  frameborder="0"
-                  allowfullscreen="true"
-                ></iframe>
+                <figure class="report report--inline">
+                  <div class="report__frame">
+                    <iframe
+                      title="Positive reviews against total reviews"
+                      src="https://app.powerbi.com/view?r=eyJrIjoiYTlmNWE3NjgtZjY3Ni00MzU2LWIzYjQtOWFmMzZjZjhkNjdlIiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9&amp;pageName=58162c7621065c10b10c"
+                      allowfullscreen
+                      loading="lazy"
+                    ></iframe>
+                  </div>
+                </figure>
                 <p>
-                  We can see there is a strong correlation (1 > x > 0.8) between
-                  these two fields. This means the majority of the reviews left
-                  on a top rated game tended to be positive. This shows that
-                  players are willing to give give a game a review if they
-                  enjoyed playing it. This correlation also suggest that the
-                  more reviews these top games have, the more likely the
+                  We can see there is a strong correlation (1 &gt; x &gt; 0.8)
+                  between these two fields. This means the majority of the
+                  reviews left on a top rated game tended to be positive. This
+                  shows that players are willing to give give a game a review if
+                  they enjoyed playing it. This correlation also suggest that
+                  the more reviews these top games have, the more likely the
                   majority of the reviews will be positive. We can see this
                   trend in the graph above where there is a direct correlation
                   between the two.
                 </p>
               </div>
-              <div>
-                <h3>
+
+              <div class="finding" id="q-total-playtime">
+                <h3 class="finding__question">
                   What is the correlation between total reviews and average
                   playtime?
                 </h3>
-                <iframe
-                  title="gameData"
-                  width="600"
-                  height="373.5"
-                  src="https://app.powerbi.com/view?r=eyJrIjoiYTlmNWE3NjgtZjY3Ni00MzU2LWIzYjQtOWFmMzZjZjhkNjdlIiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9&pageName=ace5a83e64a01a3968b4"
-                  frameborder="0"
-                  allowfullscreen="true"
-                ></iframe>
+                <figure class="report report--inline">
+                  <div class="report__frame">
+                    <iframe
+                      title="Total reviews against average playtime"
+                      src="https://app.powerbi.com/view?r=eyJrIjoiYTlmNWE3NjgtZjY3Ni00MzU2LWIzYjQtOWFmMzZjZjhkNjdlIiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9&amp;pageName=ace5a83e64a01a3968b4"
+                      allowfullscreen
+                      loading="lazy"
+                    ></iframe>
+                  </div>
+                </figure>
                 <p>
-                  There is a moderate correlation (0.8 > x > 0.5) between these
-                  two fields. Players who have played the game longer will most
-                  likely give a review to the game. This shows the willingness a
-                  player has the more time invested in a game to express their
-                  opinions. We can see an upward trend in the data showing the
-                  more reviews a game has the higher average playtime the player
-                  has.
+                  There is a moderate correlation (0.8 &gt; x &gt; 0.5) between
+                  these two fields. Players who have played the game longer will
+                  most likely give a review to the game. This shows the
+                  willingness a player has the more time invested in a game to
+                  express their opinions. We can see an upward trend in the data
+                  showing the more reviews a game has the higher average
+                  playtime the player has.
                 </p>
               </div>
-              <div>
-                <h3>Are there more paid or free games in the top 100?</h3>
-                <iframe
-                  title="gameData"
-                  width="600"
-                  height="373.5"
-                  src="https://app.powerbi.com/view?r=eyJrIjoiYTlmNWE3NjgtZjY3Ni00MzU2LWIzYjQtOWFmMzZjZjhkNjdlIiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9&pageName=27d4fa2721456057a70d"
-                  frameborder="0"
-                  allowfullscreen="true"
-                ></iframe>
+
+              <div class="finding" id="q-paid-free-count">
+                <h3 class="finding__question">
+                  Are there more paid or free games in the top 100?
+                </h3>
+                <figure class="report report--inline">
+                  <div class="report__frame">
+                    <iframe
+                      title="Paid versus free games in the top 100"
+                      src="https://app.powerbi.com/view?r=eyJrIjoiYTlmNWE3NjgtZjY3Ni00MzU2LWIzYjQtOWFmMzZjZjhkNjdlIiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9&amp;pageName=27d4fa2721456057a70d"
+                      allowfullscreen
+                      loading="lazy"
+                    ></iframe>
+                  </div>
+                </figure>
                 <p>
                   The data shows we have 66 games which are paid and 34 games
                   which are free.
                 </p>
               </div>
-              <div>
-                <h3>
+
+              <div class="finding" id="q-paid-free-reviews">
+                <h3 class="finding__question">
                   Do paid games have more positive reviews than free games?
                 </h3>
-                <iframe
-                  title="gameData"
-                  width="600"
-                  height="373.5"
-                  src="https://app.powerbi.com/view?r=eyJrIjoiYTlmNWE3NjgtZjY3Ni00MzU2LWIzYjQtOWFmMzZjZjhkNjdlIiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9&pageName=b800cbc374c93574789b"
-                  frameborder="0"
-                  allowfullscreen="true"
-                ></iframe>
+                <figure class="report report--inline">
+                  <div class="report__frame">
+                    <iframe
+                      title="Average positive reviews, paid versus free"
+                      src="https://app.powerbi.com/view?r=eyJrIjoiYTlmNWE3NjgtZjY3Ni00MzU2LWIzYjQtOWFmMzZjZjhkNjdlIiwidCI6IjhhODUwYTk1LTIwODItNDk3Yi05NjBiLTE1YmZjZDUzZDM2YyIsImMiOjJ9&amp;pageName=b800cbc374c93574789b"
+                      allowfullscreen
+                      loading="lazy"
+                    ></iframe>
+                  </div>
+                </figure>
                 <p>
                   Although there are more paid games in the top 100, we can see
                   proportionally free games have more average positive reviews.
@@ -425,43 +616,61 @@ df.to_sql('game_data', con = engine, if_exists='replace', chunksize=1000)
               </div>
             </div>
           </section>
-          <section>
-            <h2>Conclusion</h2>
-            <p>
-              There is not one single factor that makes a game top the Steam
-              charts for years. The amount of playtime a player can get out of a
-              game has a good influence on the games reviews. Additionally, the
-              game being free vs. paid has a great effect on reviews as well.
-              Lastly, the game type is a driving factor into how many hours
-              players spend in the game. Competitive games turns players into
-              spending more hours in game, which then inclines them to leave
-              more positive reviews. Story games on the other hand, look to
-              provide great game content which inclines players to leave more
-              positive reviews.
-            </p>
-            <p>
-              An interesting trend I saw with the different graphs were the two
-              consistent outliers, Dota 2 and Counter-Strike: Global Offensive.
-              These two games were both created by Valve (<i>who owns Steam</i>)
-              so there potentially could be another reasoning for why these top
-              the charts aside from their content or game type.
-            </p>
+
+          <section class="doc-section" id="conclusion">
+            <h2 class="doc-section__title">
+              <span class="doc-section__index">10</span>Conclusion
+            </h2>
+            <div class="prose">
+              <p>
+                There is not one single factor that makes a game top the Steam
+                charts for years. The amount of playtime a player can get out of
+                a game has a good influence on the games reviews. Additionally,
+                the game being free vs. paid has a great effect on reviews as
+                well. Lastly, the game type is a driving factor into how many
+                hours players spend in the game. Competitive games turns players
+                into spending more hours in game, which then inclines them to
+                leave more positive reviews. Story games on the other hand, look
+                to provide great game content which inclines players to leave
+                more positive reviews.
+              </p>
+              <p>
+                An interesting trend I saw with the different graphs were the
+                two consistent outliers, Dota 2 and Counter-Strike: Global
+                Offensive. These two games were both created by Valve (<em
+                  >who owns Steam</em
+                >) so there potentially could be another reasoning for why these
+                top the charts aside from their content or game type.
+              </p>
+            </div>
           </section>
-          <section>
-            <h2>Reflection</h2>
-            <p>
-              There is a lot that goes into making a great game and have it top
-              the Steam charts for years. Through this research, I hoped to have
-              given more insight on why these games do. For further work on this
-              analysis, I would like to find another way of retrieving this
-              similar data and compare it to mine to ensure consistency across
-              all fields. Additionally, I would like to look more into different
-              fields within these games such as their game type (genre) and
-              release date.
-            </p>
+
+          <section class="doc-section" id="reflection">
+            <h2 class="doc-section__title">
+              <span class="doc-section__index">11</span>Reflection
+            </h2>
+            <div class="prose">
+              <p>
+                There is a lot that goes into making a great game and have it
+                top the Steam charts for years. Through this research, I hoped
+                to have given more insight on why these games do. For further
+                work on this analysis, I would like to find another way of
+                retrieving this similar data and compare it to mine to ensure
+                consistency across all fields. Additionally, I would like to
+                look more into different fields within these games such as their
+                game type (genre) and release date.
+              </p>
+            </div>
           </section>
         </div>
       </div>
     </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p class="site-footer__note">© 2026 Ethan Gapay</p>
+        <a class="site-footer__link" href="#main">Back to top</a>
+      </div>
+    </footer>
   </body>
 </html>
